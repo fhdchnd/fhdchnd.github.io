@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTM systems | Fahad Chandio</title>
+<meta name="description" content="Outbound pipelines, voice agents and revenue systems built before the case studies.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="GTM systems | Fahad Chandio">
+<meta property="og:description" content="Outbound pipelines, voice agents and revenue systems built before the case studies.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">Fahad Chandio</a>
+<nav aria-label="Main"><ul><li><a href="/">Work</a></li><li><a href="/about.html">About</a></li><li><a href="/gtm.html" aria-current="page">GTM systems</a></li><li><a href="/contact.html">Contact</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>GTM systems</h1>
+<p>Before the work above I built the revenue side of a small business myself. These systems are where much of my engineering started. They are kept here because they show the same habits: real data, real constraints, honest measurement.</p>
+<h2>Outbound data pipelines</h2>
+<p>Cold outreach on purchased lists converts poorly. A better signal is public data that shows a business has the problem right now. I built Python workers on cron that turn regulatory, procurement and business listing data into a scored, prioritized pipeline, enriched through contact and company APIs and fed into cold email across about 100 warmed inboxes. I checked enrichment hit rates on a small sample before spending paid credits on a full run, after an early attempt hit a plan limit with nothing to show.</p>
+<h2>A voice intake agent</h2>
+<p>A conversational voice agent for after-hours calls. Default voice settings sounded robotic and would happily improvise on pricing or scope, which is a real liability on a live customer call. I constrained pricing and scope in the prompt with a no-quote fallback, and tuned pacing and filler words until test calls stopped sounding obviously synthetic.</p>
+<h2>An LLM product on a zero budget</h2>
+<p>An interactive AI generation product that had to stay online on free models with very different behaviour. I built a six model fallback chain, rejected output that broke format, and found a budget bug where one user turn that fell through three or four models was charged three or four times. A server side rate limiter on a Cloudflare Worker replaced a client side one anyone could bypass. The content safety guard is pattern matching, documented with its real limits and an upgrade path.</p>
+<h2>Containers and CI on existing projects</h2>
+<p>Docker and GitLab CI applied to five real pipeline projects instead of a toy example. I ran each existing test suite first (38 of 38, 55 of 55, 51 of 51) before wiring it into CI, kept every change on isolated branches, and left a large local model out of the image on purpose, documenting the host requirement instead.</p>
+<h2>RevOps at enterprise scale</h2>
+<p>At a media company in Dubai I managed enterprise and government accounts, built Power BI dashboards on NetSuite data to inform pricing and account priority, and automated CRM hygiene and lead routing with Make, n8n and ClickUp instead of waiting on an engineering backlog. Earlier I ran a book of more than 60 North American accounts, some on Salesforce.</p>
+</div></main>
+<footer class="site"><div class="wrap"><ul>
+<li><a href="mailto:fhdchnd@gmail.com">fhdchnd@gmail.com</a></li><li><a href="https://www.linkedin.com/in/fchandio">LinkedIn</a></li><li><a href="https://github.com/fhdchnd">GitHub</a></li><li><a href="/Fahad_Chandio_Resume_AI_Solutions_Engineer.pdf">Resume (PDF)</a></li>
+</ul></div></footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+flowchart TB
+  UI[Browser and desktop client: React, XState call machine] -->|bearer token, one origin| WK[Cloudflare Worker API: own auth]
+  UI <-->|WebRTC leg| TEL[Telnyx: SIP, PSTN, voicemail detection]
+  WK -->|dial, transfer, hang up| TEL
+  TEL -->|signed webhooks| VER[Verify Ed25519 signature]
+  VER --> IDEM[Claim idempotency key]
+  IDEM --> CORE[Pure decision core: retries, transferred legs, attempts]
+  CORE --> WK
+  WK --> D1[(D1: leads, atomic claim, call records)]
+  WK --> Q[Queue: area code to local time window, soft priority]

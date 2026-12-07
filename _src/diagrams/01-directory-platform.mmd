@@ -1,0 +1,17 @@
+flowchart LR
+  W[Web directory in three languages, with structured data for AI answers] --> API
+  A[iOS and Android app] --> API
+  C[Staff CRM] --> API
+  API[Typed API: sign-in, MFA, roles, i18n]
+  API --> D[Listings and claims]
+  API --> S[Search: full text and vector]
+  API --> G[Paid tiers and labelled ads]
+  API --> R[CRM: pipeline and invoices]
+  API --> AS[Assistant: retrieval, tools, audit log]
+  D --> DB[(Postgres with row level security)]
+  S --> DB
+  R --> ACC[Accounting sync]
+  G --> P[Card payments]
+  AS --> GW[AI gateway: swappable providers]
+  AS --> DB
+

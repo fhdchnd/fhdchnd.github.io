@@ -1,0 +1,11 @@
+flowchart TB
+  EXP[Export from existing servicing platform] --> IMP[Import and field mapping, record validation]
+  IMP --> DB[(Private database, Canadian region, encrypted)]
+  DB --> CALC[Deterministic calculation engine: per diem, partial payments, returned payments, renewals]
+  CALC --> REP[Mismatch report vs old platform, with a reason per loan]
+  CALC --> VIEWS[Arrears and 30 / 60 / 90 day maturity views]
+  DEAL[Past deal package] --> RAG[Retrieval with page citations]
+  RAG --> LLM[LLM drafts memo in client template]
+  CALC -. figures only .-> LLM
+  LLM --> REV[Human review and sign-off]
+  ADMIN[Client admin: side by side entry in week 3] --> DB
