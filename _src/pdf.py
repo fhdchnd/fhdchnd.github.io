@@ -53,7 +53,7 @@ def add(body, label=""):
 
 add(f"""<div class="cover" style="height:100%"><div class="rule"></div>
 <h1 style="font-size:56px">{C.NAME}</h1>
-<p class="lede" style="margin-bottom:26px">{C.ROLE}. Three case studies: how I found out what was needed, what I designed, how it ships, and where it honestly stands.</p>
+<p class="lede" style="margin-bottom:26px">{C.ROLE}. Two case studies: how I found out what was needed, what I designed, how it ships, and where it honestly stands.</p>
 <p class="muted">{C.EMAIL} &nbsp;·&nbsp; linkedin.com/in/fchandio &nbsp;·&nbsp; github.com/fhdchnd</p></div>""", "cover")
 
 work = "".join(f'<tr><td>{t}</td><td class="d">{d}</td></tr>' for t, l, d in C.WORK[:5])
@@ -62,7 +62,7 @@ add(f"""<h2>How I work</h2><div class="cols"><div>{C.LEDE.replace('class="lede"'
 
 for n, c in enumerate(C.CASES, 1):
     if n < 3:
-        add(f"""<div class="case-n">Case study {n} of 3</div><h2>{c["title"]}</h2><div class="cols"><div>{facts(c)}{sec(c,"The problem")}</div><div class="small"><h3>How I found out what was needed</h3>{sec(c,"How I found out what was needed")}</div></div>""")
+        add(f"""<div class="case-n">Case study {n} of {len(C.CASES)}</div><h2>{c["title"]}</h2><div class="cols"><div>{facts(c)}{sec(c,"The problem")}</div><div class="small"><h3>How I found out what was needed</h3>{sec(c,"How I found out what was needed")}</div></div>""")
         if c["diagram"].startswith("01"):
             add(f"""<h2>What I designed</h2><div class="small" style="column-count:2;column-gap:48px">{sec(c,"What I designed")}</div><div class="fig" style="height:300px;padding:8px 40px">{svg_inline(c["diagram"], "Architecture")}</div><p class="cap">{c["diagram_caption"]}</p>""")
             add(f"""<h2>How it ships, risks, and where it stands</h2><div class="cols"><div class="small"><h3>Stack</h3>{sec(c,"Stack")}<h3>How it ships</h3>{sec(c,"How it ships")}<h3>Where it stands</h3>{sec(c,"Where it stands")}</div><div class="small"><h3>Risks and trade-offs</h3>{sec(c,"Risks and trade-offs")}</div></div>""")
@@ -80,8 +80,8 @@ add(f"""<h2>Reference code, and where I started</h2><div class="cols"><div>
 <p><strong>loan-tape-recon.</strong> A deterministic engine in decimal arithmetic that recomputes interest and balances (per diem, partial payments, returned payments, renewals) and reconciles them against a loan tape with a reason per mismatch. A credit memo drafter where every sentence must cite a source page or an engine figure, with a pluggable model that is mocked by default, and an eval that scores citation coverage and unsupported numbers.</p>
 <p class="muted small">{C.GITHUB}</p></div>
 <div class="small"><h3>Before the case studies</h3>
-<p>Outbound data pipelines built from public regulatory and procurement data, a voice intake agent with pricing and scope guardrails, an LLM product on free models with a six model fallback chain and a server side rate limiter, and Docker and CI retrofitted onto five existing projects after running their real test suites first.</p>
-<p>Eight years of enterprise, government and SMB account work across the GCC, Europe and North America, including Power BI on NetSuite data and CRM routing automation.</p>
+<p>A cloud-deployed AI visibility audit engine that generates AEO/SEO reports, outbound data pipelines built from public regulatory and procurement data, an LLM product on free models with a six model fallback chain and a server side rate limiter, and Docker and CI retrofitted onto five existing projects after running their real test suites first.</p>
+<p>7+ years of enterprise, government and SMB account work across Dubai, EMEA and US markets, including an ERP front end for quotes and invoicing, Power BI forecasting on NetSuite data, CRM routing automation, and Meta and TikTok campaigns averaging 7x ROAS.</p>
 <h3 style="margin-top:22px">Contact</h3><p>{C.EMAIL}<br>linkedin.com/in/fchandio<br>github.com/fhdchnd</p></div></div>""")
 
 def build():

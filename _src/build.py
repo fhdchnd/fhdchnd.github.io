@@ -51,7 +51,7 @@ NAV = [("Work", "/"), ("About", "/about.html"), ("GTM systems", "/gtm.html"), ("
 
 def page(path, title, body, desc):
     nav = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == path else ""}>{t}</a></li>' for t, h in NAV)
-    full = f"{title} | {C.NAME}" if title != C.NAME else f"{C.NAME} | AI solutions engineer"
+    full = f"{title} | {C.NAME}" if title != C.NAME else f"{C.NAME} | Product and forward deployed engineer"
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -101,7 +101,7 @@ def home():
 </ul>
 <h2>How I work</h2>
 {C.HOW}"""
-    return page("/", C.NAME, body, "Independent AI solutions engineer working forward deployed: discovery, architecture and hands-on build for AI and data systems.")
+    return page("/", C.NAME, body, "Product and forward deployed engineer in Dubai: solutions architecture, AI agents and automation, web products and revenue systems.")
 
 def case_page(i, c):
     facts = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in c["facts"])
@@ -123,8 +123,8 @@ def about():
     edu = "".join(f'<tr><td>{t}</td><td class="d">{d}</td></tr>' for t, d in C.EDU)
     body = f"""<h1>About</h1>
 <p class="lede">I am an engineer who came up through customer work, not the other way round.</p>
-<p>For eight years I managed enterprise, government and SMB accounts across the GCC, Europe and North America, in media, technology and financial services. The pattern was always the same: the account needed a system nobody had time to build, so I built it. Dashboards on top of the finance system, CRM routing, reporting that stopped being manual.</p>
-<p>Since 2025 I have worked independently, doing what a forward deployed engineer does: discovery with the people who have the problem, a written scope with the things I will not build, architecture, hands-on code and deployment. I work mostly in TypeScript and Python, on Postgres, Cloudflare and AWS, with LLMs where they earn their place and deterministic code where numbers have to be right.</p>
+<p>For more than seven years I worked in enterprise revenue roles, managing enterprise, government and SMB accounts across Dubai, EMEA and US markets in media, technology and financial services. The pattern was always the same: the account needed a system nobody had time to build, so I built it. Dashboards on top of the finance system, CRM routing, reporting that stopped being manual.</p>
+<p>Since December 2025 I have worked as a freelance product engineer and forward deployed engineer, embedded with client teams: discovery with the people who have the problem, a written scope with the things I will not build, solution and systems architecture, hands-on build and a safe rollout. I work mostly in TypeScript and Python, on Postgres, Cloudflare and AWS, with LLMs where they earn their place and deterministic code where numbers have to be right.</p>
 <p>{C.LOCATION}</p>
 <h2>How I work</h2>
 {C.HOW}
@@ -134,11 +134,11 @@ def about():
 <table class="cv"><tbody>{edu}</tbody></table>
 <h2>Languages</h2>
 <p>{C.LANGS}</p>"""
-    return page("/about.html", "About", body, "Background, experience and education of Fahad Chandio, independent AI solutions engineer.")
+    return page("/about.html", "About", body, "Background, experience and education of Fahad Chandio, product and forward deployed engineer.")
 
 def gtm():
     body = f"<h1>GTM systems</h1>\n{C.GTM}"
-    return page("/gtm.html", "GTM systems", body, "Outbound pipelines, voice agents and revenue systems built before the case studies.")
+    return page("/gtm.html", "GTM systems", body, "AI audit engine, outbound pipelines, ERP and BI work, performance marketing and SEO.")
 
 def contact():
     body = f"""<h1>Contact</h1>
